@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kauã Felipe | Desenvolvedor Full-Stack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navegação -->
+  <nav class="navbar">
+    <div class="logo">KF<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#skills">Habilidades</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h3>Olá, eu sou</h3>
+      <h1>Kauã Felipe</h1>
+      <h2 class="typing-text">Desenvolvedor <span id="typewriter"></span></h2>
+      <p>Construindo experiências digitais modernas, eficientes e escaláveis.</p>
+      <a href="#contato" class="btn">Entre em Contato</a>
+    </div>
+  </section>
+
+  <!-- Sobre Mim -->
+  <section id="sobre" class="section reveal">
+    <h2>Sobre Mim</h2>
+    <div class="card">
+      <p>
+        Sou um desenvolvedor apaixonado por tecnologia e inovação. Tenho foco na criação de aplicações web de alta performance, utilizando as melhores práticas do mercado para transformar problemas complexos em interfaces simples e elegantes.
+      </p>
+    </div>
+  </section>
+
+  <!-- Habilidades -->
+  <section id="skills" class="section reveal">
+    <h2>Habilidades Técnicas</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><span>HTML5 / CSS3</span></div>
+      <div class="skill-card"><span>JavaScript ES6+</span></div>
+      <div class="skill-card"><span>React.js</span></div>
+      <div class="skill-card"><span>Node.js</span></div>
+      <div class="skill-card"><span>Git & GitHub</span></div>
+      <div class="skill-card"><span>UI/UX Design</span></div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="section reveal">
+    <h2>Contato</h2>
+    <div class="card contact-card">
+      <p>Vamos trabalhar juntos em seu próximo projeto?</p>
+      <div class="contact-links">
+        <a href="mailto:kauafelipe@email.com" class="btn-outline">E-mail</a>
+        <a href="https://linkedin.com" target="_blank" class="btn-outline">LinkedIn</a>
+        <a href="https://github.com" target="_blank" class="btn-outline">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="ano"></span> Kauã Felipe. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <style>:root {
+  --bg: #090d16;
+  --card-bg: rgba(22, 31, 48, 0.7);
+  --primary: #00f2fe;
+  --secondary: #4facfe;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Navbar Glassmorphism */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(9, 13, 22, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+  background: radial-gradient(circle at center, rgba(0, 242, 254, 0.1) 0%, transparent 70%);
+}
+
+.hero h1 {
+  font-size: 4rem;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 10px 0;
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+/* Estilo de Seções e Cards */
+.section {
+  max-width: 1000px;
+  margin: 100px auto;
+  padding: 0 20px;
+}
+
+.section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.section h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 4px;
+  background: var(--primary);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+/* Grid de Habilidades */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 20px rgba(0, 242, 254, 0.15);
+}
+
+/* Botões */
+.btn, .btn-outline {
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: #000;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+}
+
+.contact-links {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #000;
+}
+
+/* Animações de Scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+}</style>
+ <script class="js">// Atualiza o ano no footer
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+// Efeito de digitação (Typewriter)
+const words = ["Full-Stack", "Frontend", "Backend", "Web"];
+let i = 0;
+let timer;
+
+function typingEffect() {
+  let word = words[i].split("");
+  var loopTyping = function() {
+    if (word.length > 0) {
+      document.getElementById('typewriter').innerHTML += word.shift();
+    } else {
+      setTimeout(deletingEffect, 2000);
+      return false;
+    }
+    timer = setTimeout(loopTyping, 150);
+  };
+  loopTyping();
+}
+
+function deletingEffect() {
+  let word = words[i].split("");
+  var loopDeleting = function() {
+    if (word.length > 0) {
+      word.pop();
+      document.getElementById('typewriter').innerHTML = word.join("");
+    } else {
+      if (words.length > (i + 1)) {
+        i++;
+      } else {
+        i = 0;
+      }
+      setTimeout(typingEffect, 500);
+      return false;
+    }
+    timer = setTimeout(loopDeleting, 100);
+  };
+  loopDeleting();
+}
+
+typingEffect();
+
+// Animação ao rolar a página (Scroll Reveal)
+function revealOnScroll() {
+  const reveals = document.querySelectorAll('.reveal');
+  
+  reveals.forEach(element => {
+    const windowHeight = window.innerHeight;
+    const elementTop = element.getBoundingClientRect().top;
+    const elementVisible = 150;
+
+    if (elementTop < windowHeight - elementVisible) {
+      element.classList.add('active');
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll(); // Executa uma vez no carregamento</script>
+</body>
+</html>
